@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Browser Lock</title>
+  <link rel="stylesheet" href="lock.css">
+  <script src="lock.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="mark" aria-hidden="true"></span><span>Browser Lock</span></header>
+    <section class="card" aria-labelledby="title">
+      <div class="indicator"><i></i><span id="state">Locked</span></div>
+      <h1 id="title">Your tabs are locked.</h1>
+      <p id="intro">Opening your local lock profile…</p>
+      <div id="methods" class="methods" role="group" aria-label="Unlock method" hidden>
+        <button id="passwordMode" type="button" aria-pressed="true">Password</button>
+        <button id="codeMode" type="button" aria-pressed="false">Authenticator</button>
+      </div>
+      <form id="form" hidden autocomplete="off">
+        <label id="passRow" hidden><span id="passLabel">Password</span><input id="password" type="password" autocomplete="off"></label>
+        <label id="repeatRow" hidden>Confirm password<input id="repeat" type="password" autocomplete="new-password"></label>
+        <div id="seedRow" hidden><span class="seedLabel">Time-based setup key</span><code id="seed"></code></div>
+        <label id="codeRow" hidden>6-digit code<input id="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="000000"></label>
+        <button id="submit" class="primary" type="submit">Unlock tabs</button>
+      </form>
+      <p id="feedback" role="status" aria-live="polite"></p>
+      <button id="enroll" type="button" class="link" hidden>Set up Google Authenticator</button>
+      <button id="back" type="button" class="link" hidden>Back to unlock</button>
+      <button id="retry" type="button" class="primary" hidden>Try again</button>
+    </section>
+    <footer><span aria-hidden="true" class="local"></span>Local to this computer</footer>
+  </main>
+</body>
+</html>

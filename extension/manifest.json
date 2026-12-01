@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Lock \u2014 Standalone",
+  "version": "2.0.0",
+  "minimum_chrome_version": "116",
+  "description": "Lock regular Chrome tabs locally with a password or Authenticator code. Click the toolbar icon to lock before sharing your computer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7QPzifEEqQrCDqptACDFcNf8vOmF7bcL9kxdXW+Et7FyTl+0jtUH/qSxVj53pF3d8lHW5/H1YDYvB5KlWozvEZXgUH+ik1pPn5e82e623wNwFeNFJfmaaZRkpjGcAr88SQvMKpQpf7rsKW+NTeuYqf9QUYQgK3nmfYaIuD5lii93DEVcuesO9LfHMVR+ASS7J8cGFsjzX1bck/7XePS8L2qbKyAApTudwjhu/D88T/ADetw1y8i6QZtxBZEBG/hgvm4iNFVdfH3qIg7fPetSVk5QIzbfwxYTeGS3wfHmxuy7evRvfckZv27LHCMBRgjIVucHYCvOSE/ezKDaVwWgKwIDAQAB",
+  "permissions": [
+    "tabs",
+    "idle",
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "Lock browser tabs"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "locked",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lock.html"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; frame-ancestors 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "incognito": "not_allowed",
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "css": [
+        "cover.css"
+      ],
+      "js": [
+        "cover.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

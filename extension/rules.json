@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "chrome-extension://jbajdhacmeffmifpkaadlmfondhdclom/lock.html#\\1"
+      }
+    },
+    "condition": {
+      "regexFilter": "^(https?://.*)$",
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "requestMethods": [
+        "get"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": "^https?://",
+      "resourceTypes": [
+        "main_frame"
+      ],
+      "excludedRequestMethods": [
+        "get"
+      ]
+    }
+  }
+]

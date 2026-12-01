@@ -1,0 +1,60 @@
+Browser Lock — standalone Chrome extension
+=========================================
+
+ONE-TIME INSTALLATION
+1. Extract this entire ZIP into a folder you plan to keep.
+2. If the old Spring Boot edition is installed, unlock it once so your original
+   tab addresses are restored. Disable that edition in chrome://extensions.
+   You can now close its console.
+3. In chrome://extensions enable Developer mode, click Load unpacked, and select
+   the extracted "extension" folder (the one containing manifest.json).
+   Keep site access set to All sites for coverage of regular websites.
+4. Save unfinished work, open a regular website, and create a password of at
+   least 12 characters. Complete setup yourself before you lend the computer.
+   The standalone edition uses its own profile. Set up your password and phone
+   again, even if you used the old edition.
+5. In the Chrome Extensions menu, pin Browser Lock — Standalone.
+
+WHEN YOU HAND OVER YOUR LAPTOP
+Click the pinned Browser Lock icon once. Check that an ordinary web tab shows
+"Your tabs are locked." You can hand over the laptop once the screen is shown.
+There is no console, Java process, helper, account sign-in, or daily launcher.
+The extension runs inside Chrome. On return, enter your password to restore
+the web addresses. A reload can lose unsaved forms or video playback position.
+
+AUTOMATIC LOCKING
+The extension starts locked on browser restart. Closing the last regular
+window, a Chrome-reported workstation lock, or 60 seconds without keyboard
+or mouse input also triggers the lock. The idle timer can run during a video.
+Chrome has no dedicated event for every physical display turning off. For an
+immediate lock, click the icon instead of relying on the monitor's power button.
+
+OPTIONAL GOOGLE AUTHENTICATOR
+On the lock screen, choose Set up Google Authenticator, confirm your password,
+and enter the setup key into Google Authenticator as a time-based key. Enter
+the displayed code to finish. Either your password or a fresh six-digit code
+unlocks browsing. Each code is accepted once, including the enrollment code.
+After five incorrect attempts, wait one minute. Time-based codes need the
+correct time on the PC and phone. Keep your password for use without the phone.
+
+WHAT THE LOCK COVERS
+The enabled extension covers ordinary HTTP/HTTPS tabs in the installed Chrome
+profile. Chrome settings, history, bookmarks, local files, downloads, guest
+and incognito windows, and other profiles remain available. The extension is
+visible in Chrome's extension manager. A person sharing your Windows login
+can disable or remove it. Removing the extension deletes its local credentials
+and can lose saved tab restoration data. For strong separation from someone
+who can change Chrome settings, use separate password-protected Windows logins.
+
+LOCAL STORAGE
+The extension stores a salted PBKDF2-SHA256 password verifier, retry limits,
+and a non-exportable HMAC key for the optional authenticator in its IndexedDB.
+It keeps tab URLs in profile-local storage to restore them after unlock.
+The browser-session navigation grant clears on Chrome restart. The standalone
+edition makes no network requests and requires no Spring Boot installation.
+
+QUICK CHECK
+Open two ordinary sites, click the lock icon, and try opening a third site.
+Check that a wrong password leaves the tabs locked and the correct password
+restores their addresses. Close all regular windows and reopen Chrome, then
+try Win+L and sign back in. Each should require another Browser Lock unlock.

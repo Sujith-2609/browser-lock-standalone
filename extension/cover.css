@@ -1,0 +1,5 @@
+/* Chrome applies this before the page paints. The worker must confirm access. */
+html:not([data-browser-lock-view="open"]) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
